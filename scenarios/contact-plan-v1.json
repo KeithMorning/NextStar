@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "plan_id": "lab-contact-plan",
+  "version": "v1",
+  "expires_mission_ms": 10000,
+  "opportunities": [
+    { "schema_version": 1, "contact_id": "node-a-node-b-100", "from_node": "node-a", "to_node": "node-b", "starts_mission_ms": 100, "ends_mission_ms": 200, "expected_capacity_bytes": 65536, "energy_mj": 500, "confidence": 0.95, "plan_version": "v1" },
+    { "schema_version": 1, "contact_id": "node-a-node-c-200", "from_node": "node-a", "to_node": "node-c", "starts_mission_ms": 200, "ends_mission_ms": 300, "expected_capacity_bytes": 65536, "energy_mj": 600, "confidence": 0.9, "plan_version": "v1" }
+  ]
+}

@@ -1,0 +1,11 @@
+[package]
+name = "sc-scheduler"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sc-types = { path = "../sc-types" }
+sc-contact-plan = { path = "../sc-contact-plan" }
+serde.workspace = true
+

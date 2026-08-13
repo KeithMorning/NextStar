@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "scenario_id": "m2-intermittent-three-node",
+  "random_seed": 0,
+  "nodes": ["node-a", "node-b", "node-c"],
+  "events": [
+    { "mission_ms": 50, "kind": "partition" },
+    { "mission_ms": 100, "kind": "contact", "contact_id": "node-a-node-b-100" },
+    { "mission_ms": 101, "kind": "old_generation_delivery" },
+    { "mission_ms": 102, "kind": "node_loss", "node_id": "node-a" }
+  ],
+  "expected": { "rpo_epochs": 0, "erroneous_certifications": 0, "custody_at": "node-b" }
+}

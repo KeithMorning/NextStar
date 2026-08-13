@@ -1,0 +1,11 @@
+[package]
+name = "sc-plugin-host"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sc-types = { path = "../sc-types" }
+sc-plugin-api = { path = "../sc-plugin-api" }
+serde_json.workspace = true
+

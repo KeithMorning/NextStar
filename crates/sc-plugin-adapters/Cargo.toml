@@ -1,0 +1,16 @@
+[package]
+name = "sc-plugin-adapters"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sc-types = { path = "../sc-types" }
+sc-supervisor = { path = "../sc-supervisor" }
+sc-contact-plan = { path = "../sc-contact-plan" }
+sc-scheduler = { path = "../sc-scheduler" }
+sc-validator = { path = "../sc-validator" }
+sc-plugin-api = { path = "../sc-plugin-api" }
+sc-plugin-host = { path = "../sc-plugin-host" }
+serde.workspace = true
+serde_json.workspace = true

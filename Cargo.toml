@@ -1,0 +1,32 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/sc-types",
+    "crates/sc-state-machine",
+    "crates/sc-object-store",
+    "crates/sc-arena",
+    "crates/sc-journal",
+    "crates/sc-validator",
+    "crates/sc-supervisor",
+    "crates/sc-custody",
+    "crates/sc-transport",
+    "crates/sc-contact-plan",
+    "crates/sc-scheduler",
+    "crates/sc-fault-injector",
+    "crates/sc-plugin-api",
+    "crates/sc-plugin-host",
+    "crates/sc-plugin-adapters",
+    "crates/sc-lab",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+hex = "0.4"
+libc = "0.2"

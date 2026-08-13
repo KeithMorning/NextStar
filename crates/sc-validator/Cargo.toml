@@ -1,0 +1,9 @@
+[package]
+name = "sc-validator"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sc-types = { path = "../sc-types" }
+

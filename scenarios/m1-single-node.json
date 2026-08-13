@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "scenario_id": "m1-normal-plus-candidate-bitflip",
+  "random_seed": 0,
+  "workload": "deterministic-xor/v1",
+  "faults": [
+    { "boundary": "Validate", "kind": "candidate_output_bit_flip", "expected": "quarantined" }
+  ],
+  "expected": { "certified_epochs": 1, "erroneous_certifications": 0 }
+}

@@ -1,0 +1,10 @@
+[package]
+name = "sc-object-store"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sc-types = { path = "../sc-types" }
+serde_json.workspace = true
+

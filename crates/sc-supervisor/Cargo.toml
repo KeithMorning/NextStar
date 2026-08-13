@@ -1,0 +1,16 @@
+[package]
+name = "sc-supervisor"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sc-types = { path = "../sc-types" }
+sc-state-machine = { path = "../sc-state-machine" }
+sc-object-store = { path = "../sc-object-store" }
+sc-journal = { path = "../sc-journal" }
+sc-validator = { path = "../sc-validator" }
+sc-arena = { path = "../sc-arena" }
+serde.workspace = true
+serde_json.workspace = true
+

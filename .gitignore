@@ -1,0 +1,5 @@
+/target/
+/.sc-lab/
+/.sc-plugins/
+*.tmp
+*.exe

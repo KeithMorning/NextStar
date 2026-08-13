@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.20)
+project(sc_reference_worker LANGUAGES CXX)
+add_executable(sc-reference-worker main.cpp)
+target_compile_features(sc-reference-worker PRIVATE cxx_std_20)
+if(MSVC)
+  target_compile_options(sc-reference-worker PRIVATE /W4 /WX)
+else()
+  target_compile_options(sc-reference-worker PRIVATE -Wall -Wextra -Wpedantic -Werror)
+endif()
+

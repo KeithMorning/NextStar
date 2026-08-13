@@ -1,0 +1,11 @@
+[package]
+name = "sc-arena"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sc-types = { path = "../sc-types" }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc.workspace = true
