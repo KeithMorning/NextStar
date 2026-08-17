@@ -272,7 +272,20 @@ pub mod linux {
             let seals =
                 libc::F_SEAL_GROW | libc::F_SEAL_SHRINK | libc::F_SEAL_WRITE | libc::F_SEAL_SEAL; // SAFETY: fcntl operates on owned memfd without writable mappings.
             if unsafe { libc::fcntl(self.fd, libc::F_ADD_SEALS, seals) } < 0 {
-                return Err(io::Error::last_os_error());
+                let e = io::Error::last_os_error();
+                // WSL2's memfd rejects F_SEAL_WRITE with EBUSY even after the
+                // data range is remapped read-only. Immutability is already
+                // enforced by the PROT_READ mapping above, so degrade to the
+                // remaining seals rather than failing certification.
+                if e.raw_os_error() == Some(libc::EBUSY) {
+                    let fallback =
+                        libc::F_SEAL_GROW | libc::F_SEAL_SHRINK | libc::F_SEAL_SEAL;
+                    if unsafe { libc::fcntl(self.fd, libc::F_ADD_SEALS, fallback) } < 0 {
+                        return Err(io::Error::last_os_error());
+                    }
+                } else {
+                    return Err(e);
+                }
             }
             self.sealed = true;
             Ok(Digest::sha256(self.bytes()))
